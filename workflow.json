@@ -1,0 +1,97 @@
+{
+  "workflow": "CalendarPilot",
+  "nodes": [
+    {
+      "id": "input_node",
+      "type": "Input",
+      "label": "User Query",
+      "nodeCategory": "input"
+    },
+    {
+      "id": "calendar_orchestrator",
+      "type": "Agent",
+      "label": "Calendar Orchestrator",
+      "nodeCategory": "agent",
+      "agent_id": "69922408cfecfd518fb693d6",
+      "provider": "openai",
+      "model": "gpt-4.1",
+      "role": "Calendar Management Orchestrator",
+      "managed_agents": [
+        "699223eda881589988e17037",
+        "699223823dba5127c811e050",
+        "699223ad438a0eb9fefb53d3"
+      ]
+    },
+    {
+      "id": "schedule_analyzer",
+      "type": "Agent",
+      "label": "Schedule Analyzer Agent",
+      "nodeCategory": "agent",
+      "agent_id": "699223eda881589988e17037",
+      "provider": "anthropic",
+      "model": "claude-3-5-sonnet-latest",
+      "role": "Calendar Data Analyst",
+      "tools": [
+        "GOOGLECALENDAR_LIST_CALENDARS",
+        "GOOGLECALENDAR_FIND_EVENT",
+        "GOOGLECALENDAR_FIND_FREE_SLOTS",
+        "GOOGLECALENDAR_LIST_EVENTS"
+      ]
+    },
+    {
+      "id": "task_prioritizer",
+      "type": "Agent",
+      "label": "Task Prioritizer Agent",
+      "nodeCategory": "agent",
+      "agent_id": "699223823dba5127c811e050",
+      "provider": "google",
+      "model": "gemini-2.5-pro",
+      "role": "Task Priority Analyst",
+      "tools": []
+    },
+    {
+      "id": "reminder_conflict_resolver",
+      "type": "Agent",
+      "label": "Reminder & Conflict Resolver Agent",
+      "nodeCategory": "agent",
+      "agent_id": "699223ad438a0eb9fefb53d3",
+      "provider": "openai",
+      "model": "gpt-4.1",
+      "role": "Calendar Conflict Resolver and Reminder Manager",
+      "tools": [
+        "GOOGLECALENDAR_CREATE_EVENT",
+        "GOOGLECALENDAR_UPDATE_EVENT",
+        "GOOGLECALENDAR_DELETE_EVENT",
+        "GOOGLECALENDAR_REMOVE_ATTENDEE"
+      ]
+    },
+    {
+      "id": "output_node",
+      "type": "Output",
+      "label": "Organized Schedule",
+      "nodeCategory": "end"
+    }
+  ],
+  "edges": [
+    {
+      "source": "input_node",
+      "target": "calendar_orchestrator"
+    },
+    {
+      "source": "calendar_orchestrator",
+      "target": "schedule_analyzer"
+    },
+    {
+      "source": "calendar_orchestrator",
+      "target": "task_prioritizer"
+    },
+    {
+      "source": "calendar_orchestrator",
+      "target": "reminder_conflict_resolver"
+    },
+    {
+      "source": "calendar_orchestrator",
+      "target": "output_node"
+    }
+  ]
+}

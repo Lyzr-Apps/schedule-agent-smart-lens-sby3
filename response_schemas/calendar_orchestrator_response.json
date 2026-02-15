@@ -1,0 +1,92 @@
+{
+  "agent_name": "Calendar Orchestrator",
+  "agent_id": "69922408cfecfd518fb693d6",
+  "description": "Coordinates sub-agents to analyze, prioritize, and resolve the user's calendar. Routes calendar data to specialized agents and aggregates a final organized schedule.",
+  "agent_type": "json",
+  "accessor": "result",
+  "auto_generated": true,
+  "response_schema": {
+    "result": {
+      "organized_schedule": [
+        {
+          "event_id": "string",
+          "title": "string",
+          "start_time": "string",
+          "end_time": "string",
+          "priority": "string",
+          "has_conflict": "boolean",
+          "attendees": [
+            "string"
+          ]
+        }
+      ],
+      "conflicts": [
+        {
+          "event1_title": "string",
+          "event2_title": "string",
+          "resolution": "string",
+          "status": "string"
+        }
+      ],
+      "reminders": [
+        {
+          "event_title": "string",
+          "reminder_time": "string"
+        }
+      ],
+      "free_slots": [
+        {
+          "start_time": "string",
+          "end_time": "string",
+          "duration_minutes": "number"
+        }
+      ],
+      "recommendations": [
+        "string"
+      ],
+      "summary": "string"
+    }
+  },
+  "example_response": {
+    "result": {
+      "organized_schedule": [
+        {
+          "event_id": "sample string",
+          "title": "sample string",
+          "start_time": "sample string",
+          "end_time": "sample string",
+          "priority": "sample string",
+          "has_conflict": false,
+          "attendees": [
+            "sample string"
+          ]
+        }
+      ],
+      "conflicts": [
+        {
+          "event1_title": "sample string",
+          "event2_title": "sample string",
+          "resolution": "sample string",
+          "status": "sample string"
+        }
+      ],
+      "reminders": [
+        {
+          "event_title": "sample string",
+          "reminder_time": "sample string"
+        }
+      ],
+      "free_slots": [
+        {
+          "start_time": "sample string",
+          "end_time": "sample string",
+          "duration_minutes": 0
+        }
+      ],
+      "recommendations": [
+        "sample string"
+      ],
+      "summary": "sample string"
+    }
+  }
+}

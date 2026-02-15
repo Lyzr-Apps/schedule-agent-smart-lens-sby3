@@ -1,0 +1,21 @@
+{
+  "workflow": "CalendarPilot",
+  "agents": {
+    "calendar_orchestrator": {
+      "agent_id": "69922408cfecfd518fb693d6",
+      "type": "manager"
+    },
+    "schedule_analyzer": {
+      "agent_id": "699223eda881589988e17037",
+      "type": "sub-agent"
+    },
+    "task_prioritizer": {
+      "agent_id": "699223823dba5127c811e050",
+      "type": "sub-agent"
+    },
+    "reminder_conflict_resolver": {
+      "agent_id": "699223ad438a0eb9fefb53d3",
+      "type": "sub-agent"
+    }
+  }
+}
